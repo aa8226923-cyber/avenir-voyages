@@ -169,6 +169,7 @@ ru:{nav_flights:"Авиабилеты",nav_hotels:"Отели",hero_title:"По�
 };
 Object.keys(EXTRA).forEach(l=>{if(I18N[l])Object.assign(I18N[l],EXTRA[l])});
 function plusDays(d,n){const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
+const tp=(c,pp,u)=>"https://tp.media/r?campaign_id="+c+"&marker=822333&p="+pp+"&trs=617302&u="+enc(u);
 const FLIGHTS=[
  {id:"booking",name:"Booking.com",letter:"B",color:"#003580",desc:{fr:"Vols, hôtels et voitures dans le monde entier.",en:"Flights, hotels and cars worldwide.",ar:"طيران وفنادق وسيارات في كل العالم."},home:"https://www.booking.com/flights/index.fr.html",deep:(f,t,d,p)=>"https://www.booking.com/flights/index.fr.html"},
  {id:"trip",name:"Trip.com",letter:"T",color:"#287dfa",desc:{fr:"Vols et hôtels à prix doux, partout dans le monde.",en:"Flights and hotels at gentle prices, worldwide.",ar:"طيران وفنادق بأسعار لطيفة في كل العالم."},home:"https://fr.trip.com/flights/",deep:(f,t,d,p)=>"https://fr.trip.com/flights/"},
@@ -197,18 +198,20 @@ ru:{nav_cars:"Авто",nav_activities:"Активности",cars_title:"🚗 �
 };
 Object.keys(EXTRA2).forEach(l=>{if(I18N[l])Object.assign(I18N[l],EXTRA2[l])});
 const CARS=[
- {id:"economybookings",name:"Economybookings.com",letter:"E",color:"#00b2a9",desc:{fr:"Location de voitures à petits prix dans le monde entier.",en:"Car rental at small prices worldwide.",ar:"تأجير سيارات بأسعار صغيرة في كل العالم."},home:"https://www.economybookings.com/",deep:(f,t,d,p)=>"https://www.economybookings.com/"},
+ {id:"economybookings",name:"Economybookings.com",letter:"E",color:"#00b2a9",desc:{fr:"Location de voitures à petits prix dans le monde entier.",en:"Car rental at small prices worldwide.",ar:"تأجير سيارات بأسعار صغيرة في كل العالم."},home:"https://www.economybookings.com/",deep:(f,t,d,p)=>tp(10,2018,"https://www.economybookings.com/")},
  {id:"booking",name:"Booking.com Cars",letter:"B",color:"#003580",desc:{fr:"Voitures de location avec les grandes agences mondiales.",en:"Rental cars with the major global agencies.",ar:"سيارات تأجير مع كبرى الوكالات العالمية."},home:"https://www.booking.com/cars/index.fr.html",deep:(f,t,d,p)=>"https://www.booking.com/cars/index.fr.html"},
  {id:"expedia",name:"Expedia Cars",letter:"E",color:"#0d2149",desc:{fr:"Location de voitures et séjours combinés.",en:"Car rental and bundle trips.",ar:"تأجير سيارات ورحلات مجمعة."},home:"https://www.expedia.fr/Cars",deep:(f,t,d,p)=>"https://www.expedia.fr/Cars"}
 ];
 const ACTIVITIES=[
  {id:"getyourguide",name:"GetYourGuide",letter:"G",color:"#ff5533",desc:{fr:"Billets et visites guidées dans le monde entier.",en:"Tickets and guided tours worldwide.",ar:"تذاكر وجولات مرشدة في كل العالم."},home:"https://www.getyourguide.fr/",deep:(f,t,d,p)=>"https://www.getyourguide.fr/s/?q="+enc(t)},
  {id:"viator",name:"Viator",letter:"V",color:"#00aa6c",desc:{fr:"Excursions et expériences par TripAdvisor.",en:"Tours and experiences by TripAdvisor.",ar:"رحلات وتجارب من TripAdvisor."},home:"https://www.viator.com/",deep:(f,t,d,p)=>"https://www.viator.com/searchResults/all?text="+enc(t)},
- {id:"klook",name:"Klook",letter:"K",color:"#ff5b00",desc:{fr:"Activités, billets et transports, très fort en Asie.",en:"Activities, tickets and transport, strong in Asia.",ar:"أنشطة وتذاكر ونقل، قوية في آسيا."},home:"https://www.klook.com/fr/",deep:(f,t,d,p)=>"https://www.klook.com/fr/search/result/?query="+enc(t)}
+ {id:"tiqets",name:"Tiqets",letter:"T",color:"#0aa",desc:{fr:"Billets musées et attractions, entrée rapide.",en:"Museum and attraction tickets, fast entry.",ar:"تذاكر متاحف ومعالم، دخول سريع."},home:"https://www.tiqets.com/",deep:(f,t,d,p)=>tp(89,2074,"https://www.tiqets.com/")},
+ {id:"klook",name:"Klook",letter:"K",color:"#ff5b00",desc:{fr:"Activités, billets et transports, très fort en Asie.",en:"Activities, tickets and transport, strong in Asia.",ar:"أنشطة وتذاكر ونقل، قوية في آسيا."},home:"https://www.klook.com/fr/",deep:(f,t,d,p)=>tp(137,4110,"https://www.klook.com/fr/search/result/?query="+t)}
 ];
 const EXTRAS=[
- {id:"kiwitaxi",name:"Kiwitaxi",letter:"K",color:"#f5a623",desc:{fr:"Transferts aéroport et trajets privés dans le monde entier.",en:"Airport transfers and private rides worldwide.",ar:"نقل من المطار ورحلات خاصة في كل العالم."},home:"https://kiwitaxi.com/",deep:(f,t,d,p)=>"https://kiwitaxi.com/"},
- {id:"yesim",name:"Yesim eSIM",letter:"Y",color:"#6c3fd4",desc:{fr:"Internet mobile eSIM dans le monde entier, sans carte SIM.",en:"Mobile internet eSIM worldwide, no SIM card.",ar:"إنترنت جوال eSIM في كل العالم بلا شريحة."},home:"https://yesim.app/",deep:(f,t,d,p)=>"https://yesim.app/"},
+ {id:"kiwitaxi",name:"Kiwitaxi",letter:"K",color:"#f5a623",desc:{fr:"Transferts aéroport et trajets privés dans le monde entier.",en:"Airport transfers and private rides worldwide.",ar:"نقل من المطار ورحلات خاصة في كل العالم."},home:"https://kiwitaxi.com/",deep:(f,t,d,p)=>tp(1,647,"https://kiwitaxi.com/")},
+ {id:"yesim",name:"Yesim eSIM",letter:"Y",color:"#6c3fd4",desc:{fr:"Internet mobile eSIM dans le monde entier, sans carte SIM.",en:"Mobile internet eSIM worldwide, no SIM card.",ar:"إنترنت جوال eSIM في كل العالم بلا شريحة."},home:"https://yesim.app/",deep:(f,t,d,p)=>tp(224,5998,"https://yesim.tech/")},
+ {id:"welcomepickups",name:"Welcome Pickups",letter:"W",color:"#00b894",desc:{fr:"Chauffeur privé à l'aéroport avec pancarte à votre nom.",en:"Private airport driver with a sign with your name.",ar:"سائق خاص بالمطار مع لافتة باسمك."},home:"https://www.welcomepickups.com/",deep:(f,t,d,p)=>tp(627,8919,"https://www.welcomepickups.com/")},
  {id:"airalo",name:"Airalo eSIM",letter:"A",color:"#00c2a8",desc:{fr:"eSIM de voyage pour rester connecté partout.",en:"Travel eSIM to stay connected everywhere.",ar:"eSIM سفر لتبقى متصلاً في كل مكان."},home:"https://www.airalo.com/fr",deep:(f,t,d,p)=>"https://www.airalo.com/fr"}
 ];
 
