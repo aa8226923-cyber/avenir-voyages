@@ -149,6 +149,29 @@ function applyLang(l){
 function partnerCard(p,url,btnKey){
   return '<div class="card"><div class="pbadge" style="background:'+p.color+'">'+p.letter+'</div><h3>'+p.name+'</h3><p>'+pdesc(p)+'</p><a class="btn" target="_blank" rel="noopener sponsored" href="'+url+'">'+t(btnKey)+' ↗</a></div>';
 }
+
+/* FlixBus shop search needs internal city UUIDs, not names: resolve via its public autocomplete, then update the FlixBus card link. Fallback stays the homepage, never an error page. */
+async function flixCityId(name){
+  try{
+    const r=await fetch("https://global.api.flixbus.com/search/autocomplete/cities?q="+encodeURIComponent(name.trim())+"&lang=fr");
+    if(!r.ok)return null;
+    const list=await r.json();
+    if(!Array.isArray(list)||!list.length)return null;
+    const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const exact=list.find(c=>c.is_flixbus_city&&norm(c.name)===norm(name.trim()));
+    const pick=exact||list.find(c=>c.is_flixbus_city)||list[0];
+    return pick&&pick.id?pick.id:null;
+  }catch(e){return null}
+}
+async function resolveFlix(f,tv,d,p){
+  const link=document.querySelector('#resultGrid a[data-pid="flixbus"]');
+  if(!link||CONFIG.affiliate.flixbus)return;
+  const ids=await Promise.all([flixCityId(f),flixCityId(tv)]);
+  if(ids[0]&&ids[1]){
+    const a=d.split("-");
+    link.href="https://shop.flixbus.fr/search?departureCity="+ids[0]+"&arrivalCity="+ids[1]+"&rideDate="+a[2]+"."+a[1]+"."+a[0]+"&adult="+p;
+  }
+}
 function renderPartners(){
   document.getElementById("partnerGrid").innerHTML=PARTNERS.map(p=>partnerCard(p,CONFIG.affiliate[p.id]||p.home,"official")).join("");
 }
@@ -163,6 +186,7 @@ document.getElementById("search").addEventListener("submit",e=>{
   const sec=document.getElementById("results");sec.style.display="block";
   document.getElementById("routeSummary").innerHTML=t("route_ready")+" <b>"+f+" → "+tv+"</b> · "+d+" · "+p+" "+(p==="1"?t("passenger"):t("passengers_n"));
   document.getElementById("resultGrid").innerHTML=PARTNERS.map(pt=>partnerCard(pt,CONFIG.affiliate[pt.id]||pt.deep(f,tv,d,p),"see_prices")).join("");
+  resolveFlix(f,tv,d,p);
   sec.scrollIntoView({behavior:"smooth"});
 });
 document.getElementById("langSel").onchange=e=>applyLang(e.target.value);
