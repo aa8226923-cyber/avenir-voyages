@@ -74,7 +74,7 @@ footer a{color:var(--gold2);text-decoration:none;margin:0 10px}footer .tag{font-
   document.head.appendChild(script);
 })();
 </script>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AVENIR Voyages"></head>
 <body>
 <header><div class="nav">
 <a class="logo" href="#"><span class="badge">✈</span><span>AVENIR <b>Voyages</b></span></a>
@@ -316,4 +316,84 @@ document.getElementById("langSel").onchange=e=>applyLang(e.target.value);
   if(CONFIG.whatsappNumber){const b=document.getElementById("contactBtn");b.href="https://wa.me/"+CONFIG.whatsappNumber;b.innerHTML="💬 WhatsApp";}
 })();
 </script>
+
+<!-- PWA installable -->
+<style>
+#pwaInstallBtn{position:fixed;inset-inline-start:18px;bottom:18px;z-index:59;display:none;background:#0a1633;color:#e8c766;border:1px solid #c9a227;font:700 15px/1.2 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:13px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.3);cursor:pointer}
+#pwaInstallBtn:hover{filter:brightness(1.15)}
+#pwaIosTip{position:fixed;inset-inline-start:18px;bottom:76px;z-index:59;display:none;max-width:min(320px,calc(100vw - 36px));background:#0a1633;color:#fff;border:1px solid #c9a227;border-radius:14px;padding:14px 38px 14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+#pwaIosTip button{position:absolute;top:6px;inset-inline-end:8px;background:none;border:0;color:#e8c766;font-size:20px;line-height:1;cursor:pointer;padding:4px}
+@media(max-width:480px){#pwaInstallBtn{inset-inline-start:12px;bottom:12px;padding:12px 16px;font-size:14px}#pwaIosTip{inset-inline-start:12px;bottom:68px}}
+</style>
+<button type="button" id="pwaInstallBtn" aria-label="Installer l’application">⬇ Installer l’application</button>
+<div id="pwaIosTip" role="dialog" aria-live="polite"><span id="pwaIosTipText"></span><button type="button" id="pwaIosTipClose" aria-label="×">×</button></div>
+<script>
+(function(){
+  var T={"fr": ["Installer l’application", "Pour installer : touchez Partager, puis « Sur l’écran d’accueil »."], "en": ["Install the app", "To install: tap Share, then “Add to Home Screen”."], "ar": ["نزّل التطبيق", "للتثبيت: اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»."], "es": ["Instalar la aplicación", "Para instalar: toca Compartir y luego «Añadir a pantalla de inicio»."], "pt": ["Instalar o aplicativo", "Para instalar: toque em Partilhar e depois «Adicionar ao ecrã principal»."], "de": ["App installieren", "Zum Installieren: auf Teilen tippen, dann „Zum Home-Bildschirm“."], "it": ["Installa l’app", "Per installare: tocca Condividi, poi «Aggiungi alla schermata Home»."], "nl": ["App installeren", "Installeren: tik op Delen en daarna op ‘Zet op beginscherm’."], "tr": ["Uygulamayı yükle", "Yüklemek için: Paylaş’a, sonra “Ana Ekrana Ekle”ye dokunun."], "ru": ["Установить приложение", "Чтобы установить: нажмите «Поделиться», затем «На экран „Домой“»."]};
+  var LSKEYS=["avenir-voyages-lang", "ahd_lang"];
+  var btn=document.getElementById('pwaInstallBtn');
+  var tip=document.getElementById('pwaIosTip');
+  var tipText=document.getElementById('pwaIosTipText');
+  var deferredPrompt=null;
+  function lang(){
+    try{
+      var q=new URLSearchParams(location.search).get('lang');
+      if(q&&T[q])return q;
+      for(var i=0;i<LSKEYS.length;i++){var s=localStorage.getItem(LSKEYS[i]);if(s&&T[s])return s;}
+    }catch(e){}
+    var h=(document.documentElement.lang||'').slice(0,2).toLowerCase();
+    if(T[h])return h;
+    var n=(navigator.language||'fr').slice(0,2).toLowerCase();
+    return T[n]?n:'fr';
+  }
+  function applyText(){
+    var l=lang(),t=T[l];
+    btn.textContent='⬇ '+t[0];
+    btn.setAttribute('aria-label',t[0]);
+    btn.dir=(l==='ar')?'rtl':'ltr';
+    tipText.textContent=t[1];
+    tip.dir=(l==='ar')?'rtl':'ltr';
+  }
+  function isStandalone(){
+    return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  }
+  function isIos(){
+    return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  }
+  applyText();
+  document.addEventListener('click',function(){setTimeout(applyText,60);},true);
+  document.addEventListener('change',function(){setTimeout(applyText,60);},true);
+  if(window.MutationObserver){new MutationObserver(applyText).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});}
+  if(!isStandalone()&&isIos()){btn.style.display='block';}
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    deferredPrompt=e;
+    if(!isStandalone())btn.style.display='block';
+  });
+  btn.addEventListener('click',function(){
+    applyText();
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(){
+        deferredPrompt=null;
+        btn.style.display='none';
+      });
+    }else{
+      tip.style.display=(tip.style.display==='block')?'none':'block';
+    }
+  });
+  document.getElementById('pwaIosTipClose').addEventListener('click',function(){tip.style.display='none';});
+  window.addEventListener('appinstalled',function(){
+    deferredPrompt=null;
+    btn.style.display='none';
+    tip.style.display='none';
+  });
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+<!-- /PWA installable -->
 </body></html>
