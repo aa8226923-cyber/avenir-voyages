@@ -1,4 +1,4 @@
-const CACHE='avenir-voyages-pwa-v101';
+const CACHE='avenir-voyages-pwa-v102';
 const APP_SHELL=['./','./index.html','./logo.webp','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(APP_SHELL);}).then(function(){return self.skipWaiting();}));
