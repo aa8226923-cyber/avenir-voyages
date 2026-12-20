@@ -97,7 +97,7 @@ body.rail-collapsed .siterail a{justify-content:center;padding:6px 2px}
 @media(max-width:1240px){.siterail{width:60px;padding:12px 8px}.siterail h3,.siterail .rlab{display:none}.siterail a{justify-content:center;padding:6px 2px}}
 @media(max-width:700px){body{padding-left:62px;transition:padding-left .25s ease}body.rail-collapsed{padding-left:16px}.siterail{left:6px;width:50px;padding:10px 5px;border-radius:16px}.siterail .ric{width:32px;height:32px;font-size:11px}.siterail a{padding:5px 1px}body.rail-collapsed .siterail{width:50px;padding:10px 5px;transform:translateY(-50%) translateX(-82%)}}
 </style>
-</head>
+<style id="ahdHeroCss">.hero{min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center}.hero #heroVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.hero .hovl{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,18,48,.55),rgba(10,18,48,.40) 55%,rgba(10,18,48,.72))}.hero .kicker,.hero h1,.hero p,.hero .trainline{position:relative;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.65)}#heroBtn{border:2px solid #c9a24b;background:rgba(10,18,48,.75);color:#ffe9b8}@media(max-width:640px){.hero{min-height:320px}}#heroBtn{position:absolute;bottom:14px;inset-inline-end:14px;z-index:3;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:15px}.hero .hcredit{position:absolute;bottom:8px;inset-inline-start:12px;z-index:3;font-size:10px;margin:0;opacity:.85;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}@media(prefers-reduced-motion:reduce){.hero #heroVid{display:none}.hero{background-image:url(poster.jpg);background-size:cover;background-position:center}}</style></head>
 <body>
 <!-- Ahmad Hilal Design — golden network side rail -->
 <nav class="siterail" id="siteRail" aria-label="Ahmad Hilal Design network">
@@ -122,7 +122,7 @@ body.rail-collapsed .siterail a{justify-content:center;padding:6px 2px}
 <option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ar">العربية</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="ru">Русский</option>
 </select></div></header>
 
-<div class="hero"><div class="kicker" data-i="hero_kicker"></div><h1 data-i="hero_title"></h1><p data-i="hero_sub"></p><div class="trainline">🚄&nbsp;🚌&nbsp;✈️&nbsp;🏨</div></div>
+<div class="hero"><video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="poster.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video><div class="hovl" aria-hidden="true"></div><button id="heroBtn" type="button" aria-label="Mettre la vidéo en pause">❚❚</button><p class="hcredit">Coverr</p><div class="kicker" data-i="hero_kicker"></div><h1 data-i="hero_title"></h1><p data-i="hero_sub"></p><div class="trainline">🚄&nbsp;🚌&nbsp;✈️&nbsp;🏨</div></div>
 
 <form class="search" id="search">
 <div class="field"><label data-i="from"></label><input id="from" list="cities" value="Paris" required></div>
@@ -460,4 +460,4 @@ if(window.MutationObserver){new MutationObserver(function(){setTimeout(upd,30);}
 upd();setTimeout(upd,400);
 })();
 </script>
-</body></html>
+<script>(function(){var L={"fr": ["Mettre la vidéo en pause", "Lire la vidéo"], "en": ["Pause video", "Play video"], "es": ["Pausar el vídeo", "Reproducir el vídeo"], "pt": ["Pausar o vídeo", "Reproduzir o vídeo"], "de": ["Video pausieren", "Video abspielen"], "it": ["Metti in pausa il video", "Riproduci il video"], "ar": ["إيقاف الفيديو", "تشغيل الفيديو"], "nl": ["Video pauzeren", "Video afspelen"], "tr": ["Videoyu duraklat", "Videoyu oynat"], "ru": ["Приостановить видео", "Воспроизвести видео"]};var v=document.getElementById('heroVid'),b=document.getElementById('heroBtn');if(!v||!b)return;function lab(){var l=(document.documentElement.lang||'fr').slice(0,2).toLowerCase();var t=L[l]||L.fr;b.setAttribute('aria-label',v.paused?t[1]:t[0]);b.textContent=v.paused?'\u25B6':'\u275A\u275A';}b.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}lab();});v.addEventListener('play',lab);v.addEventListener('pause',lab);new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});lab();})();</script></body></html>
