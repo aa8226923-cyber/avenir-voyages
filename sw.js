@@ -1,5 +1,5 @@
-const CACHE='avenir-voyages-pwa-v105';
-const APP_SHELL=['./','./index.html','./logo.webp','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='avenir-voyages-pwa-v106';
+const APP_SHELL=['./','./index.html','./logo.webp','./manifest.webmanifest','./manifest-fr.webmanifest','./manifest-en.webmanifest','./manifest-es.webmanifest','./manifest-pt.webmanifest','./manifest-de.webmanifest','./manifest-it.webmanifest','./manifest-ar.webmanifest','./manifest-nl.webmanifest','./manifest-tr.webmanifest','./manifest-ru.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(APP_SHELL);}).then(function(){return self.skipWaiting();}));
 });

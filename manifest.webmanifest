@@ -1,7 +1,7 @@
 {
-  "name": "AVENIR Voyages",
+  "name": "AVENIR Voyages | Ahmad Hilal Design",
   "short_name": "AVENIR Voyages",
-  "description": "Comparez trains et bus en France et en Europe. Prix réels sur les sites officiels, aucun prix fictif.",
+  "description": "Comparez trains et bus en France et en Europe.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./",
@@ -10,9 +10,6 @@
   "orientation": "any",
   "background_color": "#f7f2e7",
   "theme_color": "#0a1633",
-  "categories": [
-    "travel"
-  ],
   "icons": [
     {
       "src": "icon-192.png",
